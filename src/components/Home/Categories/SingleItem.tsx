@@ -1,8 +1,7 @@
-import { Category } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
 
-const SingleItem = ({ item }: { item: Category }) => {
+const SingleItem = ({ item }: { item: any }) => {
   return (
     <Link
       href={`/categories/${item.slug}`}
@@ -10,7 +9,13 @@ const SingleItem = ({ item }: { item: Category }) => {
     >
       <div className="w-[130px] h-[130px] bg-[#F2F3F8]  rounded-full flex items-center justify-center mb-4">
         {item.img && (
-          <Image src={item.img} alt="Category" width={80} height={80} style={{ width: "auto", height: "auto" }} />
+          <Image
+            src={item.img}
+            alt="Category"
+            width={80}
+            height={80}
+            style={{ width: "auto", height: "auto" }}
+          />
         )}
       </div>
 

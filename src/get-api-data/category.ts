@@ -1,37 +1,53 @@
-import { prisma } from "@/lib/prismaDB";
 import { unstable_cache } from "next/cache";
-
 
 // get all categories
 export const getCategories = unstable_cache(
   async () => {
-    return await prisma.category.findMany({
-      orderBy: { updatedAt: "desc" },
-    });
+    try {
+      const res = await fetch(`${process.env.BACKEND_API_URL}/categories`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
   },
-  ['categories'], { tags: ['categories'] }
+  ["categories"],
+  { tags: ["categories"] },
 );
 
 // GET CATEGORY BY SLUG
 export const getCategoryBySlug = unstable_cache(
   async (slug: string) => {
-    return await prisma.category.findUnique({
-      where: {
-        slug: slug
-      }
-    });
+    try {
+      const res = await fetch(
+        `${process.env.BACKEND_API_URL}/categories/${slug}`,
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && typeof data === "object" ? data : null;
+    } catch {
+      return null;
+    }
   },
-  ['categories'], { tags: ['categories'] }
+  ["categories"],
+  { tags: ["categories"] },
 );
 
 // GET CATEGORY BY ID
 export const getCategoryById = unstable_cache(
   async (id: number) => {
-    return await prisma.category.findUnique({
-      where: {
-        id: id
-      }
-    });
+    try {
+      const res = await fetch(
+        `${process.env.BACKEND_API_URL}/categories/${id}`,
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && typeof data === "object" ? data : null;
+    } catch {
+      return null;
+    }
   },
-  ['categories'], { tags: ['categories'] }
+  ["categories"],
+  { tags: ["categories"] },
 );

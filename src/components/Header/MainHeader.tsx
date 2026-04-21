@@ -14,11 +14,10 @@ import {
   MenuIcon,
   CloseIcon,
 } from "./icons";
-import { HeaderSetting } from "@prisma/client";
 import { useAppSelector } from "@/redux/store";
 
 type IProps = {
-  headerData?: HeaderSetting | null;
+  headerData?: any;
 };
 
 const MainHeader = ({ headerData }: IProps) => {
@@ -66,8 +65,9 @@ const MainHeader = ({ headerData }: IProps) => {
   return (
     <>
       <header
-        className={`fixed left-0 top-0 w-full z-50 bg-white transition-all  ease-in-out duration-300 ${stickyMenu && "shadow-sm"
-          }`}
+        className={`fixed left-0 top-0 w-full z-50 bg-white transition-all  ease-in-out duration-300 ${
+          stickyMenu && "shadow-sm"
+        }`}
       >
         {/* Topbar */}
         <div className="bg-dark py-2.5">

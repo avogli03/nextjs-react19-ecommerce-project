@@ -8,12 +8,11 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@/assets/icons";
 import "swiper/css";
 import "swiper/css/navigation";
 import SingleItem from "./SingleItem";
-import { Category } from "@prisma/client";
 
 export default function CategoryCarouselArea({
   categories,
 }: {
-  categories: Category[];
+  categories: any[];
 }) {
   const sliderRef = useRef<SwiperRef>(null);
   const [currentIndex, setCurrentIndex] = useState(0);

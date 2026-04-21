@@ -2,6 +2,7 @@ import Link from "next/link";
 import BestSellerSectionTitle from "./BestSellerSectionTitle";
 import SingleItem from "./SingleItem";
 import { getBestSellingProducts } from "@/get-api-data/product";
+import { Product } from "@/types/product";
 
 const BestSeller = async () => {
   const bestSellProducts = await getBestSellingProducts();
@@ -13,8 +14,8 @@ const BestSeller = async () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7.5">
           {bestSellProducts.length > 0 &&
-            bestSellProducts.map((item, key) => (
-              <SingleItem item={item} key={key} />
+            bestSellProducts.map((item: Product, index: number) => (
+              <SingleItem item={item} key={index} />
             ))}
         </div>
 

@@ -2,10 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CountdownTimer } from "./CountdownTimer";
-import { Countdown } from "@prisma/client";
 
 interface CountdownBannerProps {
-  data: Countdown & { product: { title: string } };
+  data: any;
 }
 
 const CountdownBanner = ({ data }: CountdownBannerProps) => {

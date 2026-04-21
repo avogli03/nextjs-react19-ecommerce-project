@@ -17,7 +17,7 @@ const Hero = async () => {
           </div>
 
           <div className="flex flex-col justify-between w-full gap-5 xl:col-span-1 sm:flex-row xl:flex-col">
-            {data.map((bannerItem, key: number) => (
+            {data.map((bannerItem: any, key: number) => (
               <HeroBannerItem key={key} bannerItem={bannerItem} />
             ))}
           </div>
